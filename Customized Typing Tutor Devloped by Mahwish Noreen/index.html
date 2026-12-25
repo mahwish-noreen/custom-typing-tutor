@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Custom Typing Tutor – Practice typing with your own text and improve speed, accuracy, and consistency." />
+  <title>Custom Typing Tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⌨️</span>
+      <span class="brand-name">Custom Typing Tutor</span>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#" class="nav-link active" id="nav-home" onclick="navigateTo('home')">Home</a></li>
+      <li><a href="#" class="nav-link" id="nav-practice" onclick="navigateTo('input')">Practice</a></li>
+      <li><a href="#" class="nav-link" id="nav-reports" onclick="navigateTo('reports')">Reports</a></li>
+      <li><a href="#" class="nav-link" id="nav-about" onclick="navigateTo('about')">About Developers</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="toggle-btn" id="dark-mode-toggle" title="Toggle Dark Mode" onclick="toggleDarkMode()">🌙</button>
+      <button class="toggle-btn" id="sound-toggle" title="Toggle Sound" onclick="toggleSound()">🔊</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT WRAPPER ========== -->
+  <main class="main-content" id="main-content">
+
+    <!-- ===== SCREEN 1: HOME ===== -->
+    <section class="screen active" id="screen-home">
+      <div class="hero-section">
+        <div class="hero-badge">✨ Personalized Typing Practice</div>
+        <h1 class="hero-title">Custom Typing <span class="gradient-text">Tutor</span></h1>
+        <p class="hero-subtitle">Practice typing with your own text and improve<br/>speed, accuracy, and consistency.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" onclick="navigateTo('input')" id="home-start-btn">
+            <span>Start Practice</span>
+            <span class="btn-icon">→</span>
+          </button>
+          <button class="btn btn-outline btn-large" onclick="navigateTo('reports')">
+            View Reports
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-card">
+            <span class="stat-icon">⚡</span>
+            <span class="stat-label">Real-time WPM</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="stat-icon">🎯</span>
+            <span class="stat-label">Accuracy Tracking</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="stat-icon">📊</span>
+            <span class="stat-label">Performance Reports</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="stat-icon">📝</span>
+            <span class="stat-label">Custom Text Input</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Difficulty & Mode Selection on Home -->
+      <div class="home-options">
+        <div class="option-group">
+          <h3 class="option-group-title">Difficulty Mode</h3>
+          <div class="option-pills" id="difficulty-pills">
+            <button class="pill active" data-value="beginner" onclick="setDifficulty(this)">Beginner</button>
+            <button class="pill" data-value="intermediate" onclick="setDifficulty(this)">Intermediate</button>
+            <button class="pill" data-value="advanced" onclick="setDifficulty(this)">Advanced</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <h3 class="option-group-title">Timed Mode</h3>
+          <div class="option-pills" id="timed-pills">
+            <button class="pill active" data-value="0" onclick="setTimedMode(this)">Unlimited</button>
+            <button class="pill" data-value="60" onclick="setTimedMode(this)">1 Min</button>
+            <button class="pill" data-value="180" onclick="setTimedMode(this)">3 Min</button>
+            <button class="pill" data-value="300" onclick="setTimedMode(this)">5 Min</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 2: CUSTOM TEXT INPUT ===== -->
+    <section class="screen" id="screen-input">
+      <div class="screen-header">
+        <h2 class="screen-title">📝 Enter Your Practice Text</h2>
+        <p class="screen-desc">Paste or type any text – essays, stories, paragraphs, or any content you want to practice.</p>
+      </div>
+
+      <div class="input-card">
+        <div class="input-toolbar">
+          <div class="input-counters">
+            <span class="counter-badge" id="char-count">0 characters</span>
+            <span class="counter-badge" id="word-count">0 words</span>
+          </div>
+          <div class="input-actions-top">
+            <button class="btn btn-sm btn-ghost" onclick="clearText()" id="clear-btn">🗑 Clear</button>
+          </div>
+        </div>
+
+        <textarea
+          id="practice-text-input"
+          class="text-input-area"
+          placeholder="Paste or type your practice text here..."
+          oninput="updateTextCounters()"
+          rows="12"
+        ></textarea>
+
+        <div id="input-error" class="error-msg hidden">⚠️ Please enter practice text before starting.</div>
+
+        <div class="sample-buttons">
+          <span class="sample-label">Quick samples:</span>
+          <button class="btn btn-sm btn-ghost" onclick="loadSample('general')">📄 General Paragraph</button>
+          <button class="btn btn-sm btn-ghost" onclick="loadSample('rare')">🔤 Rare Letters</button>
+          <button class="btn btn-sm btn-ghost" onclick="loadSample('numbers')">🔢 Numbers & Symbols</button>
+          <button class="btn btn-sm btn-ghost" onclick="loadSample('story')">📖 Short Story</button>
+        </div>
+
+        <div class="input-footer">
+          <button class="btn btn-outline" onclick="navigateTo('home')">← Back</button>
+          <button class="btn btn-primary btn-large" id="start-practice-btn" onclick="startPractice()">
+            Start Practice →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3: TYPING PRACTICE ===== -->
+    <section class="screen" id="screen-practice">
+      <!-- Status Bar -->
+      <div class="practice-status-bar">
+        <div class="status-info">
+          <span class="mode-badge" id="practice-mode-badge">Unlimited</span>
+          <span class="difficulty-badge" id="practice-difficulty-badge">Beginner</span>
+        </div>
+        <div class="status-timer" id="timer-countdown" style="display:none;">
+          <span class="timer-icon">⏱</span>
+          <span id="countdown-display">--:--</span>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-grid" id="live-stats">
+        <div class="stat-card" id="stat-time">
+          <div class="stat-value" id="live-time">0:00</div>
+          <div class="stat-label">Time</div>
+        </div>
+        <div class="stat-card highlight" id="stat-wpm">
+          <div class="stat-value" id="live-wpm">0</div>
+          <div class="stat-label">WPM</div>
+        </div>
+        <div class="stat-card" id="stat-cpm">
+          <div class="stat-value" id="live-cpm">0</div>
+          <div class="stat-label">CPM</div>
+        </div>
+        <div class="stat-card" id="stat-acc">
+          <div class="stat-value" id="live-acc">100%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-card" id="stat-mistakes">
+          <div class="stat-value red" id="live-mistakes">0</div>
+          <div class="stat-label">Mistakes</div>
+        </div>
+        <div class="stat-card" id="stat-correct">
+          <div class="stat-value green" id="live-correct">0</div>
+          <div class="stat-label">Correct</div>
+        </div>
+        <div class="stat-card" id="stat-progress">
+          <div class="stat-value" id="live-progress">0%</div>
+          <div class="stat-label">Progress</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <span class="progress-label" id="progress-label">0 / 0 chars</span>
+      </div>
+
+      <!-- Text Display -->
+      <div class="text-display-card">
+        <div class="text-display" id="text-display" aria-live="polite"></div>
+      </div>
+
+      <!-- Typing Input -->
+      <div class="typing-input-wrap">
+        <textarea
+          id="typing-input"
+          class="typing-textarea"
+          placeholder="Start typing here… Timer begins on first keystroke."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          oninput="handleTypingInput()"
+          onpaste="return false;"
+          onkeydown="handleKeyDown(event)"
+        ></textarea>
+      </div>
+
+      <!-- Practice Controls -->
+      <div class="practice-controls">
+        <button class="btn btn-outline" onclick="restartPractice()" id="restart-btn">🔄 Restart</button>
+        <button class="btn btn-ghost" onclick="navigateTo('input')" id="new-text-btn">📝 New Text</button>
+        <button class="btn btn-ghost" onclick="navigateTo('home')">🏠 Home</button>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 4: RESULTS ===== -->
+    <section class="screen" id="screen-results">
+      <div class="result-header">
+        <div class="result-trophy" id="result-trophy">🏆</div>
+        <h2 class="result-title">Practice Complete!</h2>
+        <p class="result-perf-msg" id="result-perf-msg">Excellent typing accuracy!</p>
+      </div>
+
+      <div class="result-stats-grid">
+        <div class="result-stat-card primary">
+          <div class="result-stat-icon">⚡</div>
+          <div class="result-stat-value" id="res-wpm">--</div>
+          <div class="result-stat-label">Words Per Minute</div>
+        </div>
+        <div class="result-stat-card">
+          <div class="result-stat-icon">🔤</div>
+          <div class="result-stat-value" id="res-cpm">--</div>
+          <div class="result-stat-label">Characters Per Minute</div>
+        </div>
+        <div class="result-stat-card accent">
+          <div class="result-stat-icon">🎯</div>
+          <div class="result-stat-value" id="res-acc">--%</div>
+          <div class="result-stat-label">Accuracy</div>
+        </div>
+        <div class="result-stat-card">
+          <div class="result-stat-icon">⏱</div>
+          <div class="result-stat-value" id="res-time">--</div>
+          <div class="result-stat-label">Time Taken</div>
+        </div>
+        <div class="result-stat-card">
+          <div class="result-stat-icon">✅</div>
+          <div class="result-stat-value green" id="res-correct">--</div>
+          <div class="result-stat-label">Correct Chars</div>
+        </div>
+        <div class="result-stat-card">
+          <div class="result-stat-icon">❌</div>
+          <div class="result-stat-value red" id="res-mistakes">--</div>
+          <div class="result-stat-label">Mistakes</div>
+        </div>
+        <div class="result-stat-card">
+          <div class="result-stat-icon">📝</div>
+          <div class="result-stat-value" id="res-total-typed">--</div>
+          <div class="result-stat-label">Total Typed</div>
+        </div>
+        <div class="result-stat-card">
+          <div class="result-stat-icon">📄</div>
+          <div class="result-stat-value" id="res-text-len">--</div>
+          <div class="result-stat-label">Text Length</div>
+        </div>
+      </div>
+
+      <!-- Accuracy Gauge -->
+      <div class="accuracy-gauge-wrap">
+        <div class="accuracy-gauge">
+          <svg class="gauge-svg" viewBox="0 0 200 110">
+            <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke-width="16" stroke-linecap="round"/>
+            <path class="gauge-fill" id="gauge-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-pct" id="gauge-pct">0%</span>
+            <span class="gauge-sub">accuracy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export -->
+      <div class="export-row">
+        <button class="btn btn-sm btn-ghost" onclick="exportResult()">📥 Export Result</button>
+      </div>
+
+      <div class="result-controls">
+        <button class="btn btn-primary" onclick="retryPractice()" id="retry-btn">🔄 Retry Same Text</button>
+        <button class="btn btn-outline" onclick="navigateTo('input')" id="new-text-result-btn">📝 Enter New Text</button>
+        <button class="btn btn-ghost" onclick="navigateTo('home')">🏠 Back to Home</button>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 5: REPORTS ===== -->
+    <section class="screen" id="screen-reports">
+      <div class="screen-header">
+        <h2 class="screen-title">📊 Practice Reports</h2>
+        <p class="screen-desc">Your latest practice session results stored locally.</p>
+      </div>
+
+      <div id="no-report-msg" class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>No practice data yet. Complete a session to see your report here.</p>
+        <button class="btn btn-primary" onclick="navigateTo('input')">Start Practicing</button>
+      </div>
+
+      <div id="report-content" class="hidden">
+        <div class="report-meta">
+          <span class="report-date" id="report-date">--</span>
+        </div>
+        <div class="report-stats-grid">
+          <div class="report-stat-card">
+            <div class="report-stat-label">Last WPM</div>
+            <div class="report-stat-value" id="rep-wpm">--</div>
+          </div>
+          <div class="report-stat-card">
+            <div class="report-stat-label">Accuracy</div>
+            <div class="report-stat-value" id="rep-acc">--%</div>
+          </div>
+          <div class="report-stat-card">
+            <div class="report-stat-label">Mistakes</div>
+            <div class="report-stat-value red" id="rep-mistakes">--</div>
+          </div>
+          <div class="report-stat-card">
+            <div class="report-stat-label">Time Taken</div>
+            <div class="report-stat-value" id="rep-time">--</div>
+          </div>
+        </div>
+        <div class="report-text-preview">
+          <h4>📄 Practiced Text Preview</h4>
+          <div class="text-preview-box" id="rep-text-preview">--</div>
+        </div>
+        <div class="report-controls">
+          <button class="btn btn-outline" onclick="clearReport()">🗑 Clear Report</button>
+          <button class="btn btn-primary" onclick="navigateTo('input')">New Practice →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 6: ABOUT DEVELOPERS ===== -->
+    <section class="screen" id="screen-about">
+      <div class="screen-header">
+        <h2 class="screen-title">👩‍💻 About Developers</h2>
+        <p class="screen-desc">The passionate team behind Custom Typing Tutor.</p>
+      </div>
+
+      <div class="dev-cards">
+
+        <!-- Lead Developer -->
+        <div class="dev-card lead">
+          <div class="dev-card-header">
+            <div class="dev-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">MN</div>
+            <div class="dev-badge">Lead Architect &amp; Developer</div>
+          </div>
+          <h3 class="dev-name">Mahwish Noreen</h3>
+          <div class="dev-info-list">
+            <div class="dev-info-item">
+              <span class="dev-info-icon">📧</span>
+              <a href="mailto:mahwishnoreen2005@gmail.com" class="dev-email">mahwishnoreen2005@gmail.com</a>
+            </div>
+            <div class="dev-info-item">
+              <span class="dev-info-icon">🎓</span>
+              <span>M.S. Computer Science (MSCS)</span>
+            </div>
+            <div class="dev-info-item">
+              <span class="dev-info-icon">🏛️</span>
+              <span>COMSATS University Islamabad, Lahore Campus</span>
+            </div>
+          </div>
+          <div class="dev-skills">
+            <span class="skill-tag">Web Development</span>
+            <span class="skill-tag">UI/UX Design Supervision</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">System Architecture</span>
+          </div>
+        </div>
+
+        <!-- Assistant Developer -->
+        <div class="dev-card">
+          <div class="dev-card-header">
+            <div class="dev-avatar" style="background: linear-gradient(135deg, #11998e, #38ef7d);">MN</div>
+            <div class="dev-badge secondary">Assistant Developer &amp; Designer</div>
+          </div>
+          <h3 class="dev-name">Muhammad Naeem</h3>
+          <div class="dev-info-list">
+            <div class="dev-info-item">
+              <span class="dev-info-icon">📧</span>
+              <a href="mailto:muhammadnaeem.shah@gmail.com" class="dev-email">muhammadnaeem.shah@gmail.com</a>
+            </div>
+            <div class="dev-info-item">
+              <span class="dev-info-icon">🎓</span>
+              <span>B.S. Computer Science (BSCS)</span>
+            </div>
+            <div class="dev-info-item">
+              <span class="dev-info-icon">🏛️</span>
+              <span>Virtual University of Pakistan</span>
+            </div>
+          </div>
+          <div class="dev-skills">
+            <span class="skill-tag">Frontend Design</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">UI/UX Research & Design</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Project Info -->
+      <div class="project-info-card">
+        <h3>🚀 About the Project</h3>
+        <p>
+          <strong>Custom Typing Tutor</strong> is a browser-based educational tool designed to help students,
+          professionals, and learners of all levels improve their typing speed and accuracy.
+          Unlike traditional typing tutors, this application lets you practice with <em>your own custom text</em> —
+          whether it's exam material, work documents, or personal essays.
+        </p>
+        <div class="project-features">
+          <span class="feature-badge">⚡ Real-time Stats</span>
+          <span class="feature-badge">🎯 Accuracy Tracking</span>
+          <span class="feature-badge">📊 Local Reports</span>
+          <span class="feature-badge">🌙 Dark Mode</span>
+          <span class="feature-badge">📱 Mobile Friendly</span>
+          <span class="feature-badge">🔒 No Backend Required</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>© 2025 Custom Typing Tutor · Built by <strong>Mahwish Noreen</strong> &amp; <strong>Muhammad Naeem</strong></p>
+  </footer>
+
+  <!-- ========== COMPLETION OVERLAY ========== -->
+  <div class="completion-overlay hidden" id="completion-overlay">
+    <div class="completion-burst">
+      <div class="burst-ring"></div>
+      <div class="burst-icon">🎉</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
